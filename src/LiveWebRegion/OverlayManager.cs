@@ -21,6 +21,9 @@ namespace LiveWebRegion
 
         private bool _active;
         private int _builtPos = -1;
+        private string _teil;       // Kreislauf-Frage: "frage" oder "aufloesung" (aus dem Klickschritt)
+
+        public CoreWebView2Environment Env => _env;
         private Control _invoker;   // deferred UI-thread actions
 
         private const int PollMs = 200;
@@ -112,7 +115,18 @@ namespace LiveWebRegion
 
                 if (_env != null && pos != _builtPos)
                 {
+                    _teil = Kreislauf.TeilFor(view);
                     if (RebuildForSlide(view)) _builtPos = pos;
+                }
+                else if (_overlays.Exists(o => o.Kreislauf))
+                {
+                    string teil = Kreislauf.TeilFor(view);
+                    if (teil != _teil)
+                    {
+                        _teil = teil;
+                        foreach (var o in _overlays) if (o.Kreislauf) o.Post(teil);
+                        Log.Info("Kreislauf: " + teil);
+                    }
                 }
             }
             catch (Exception ex) { Log.Error("Poll failed", ex); }
@@ -153,6 +167,8 @@ namespace LiveWebRegion
                     string target = ShapeRegions.ResolveTarget(sh);
                     if (string.IsNullOrEmpty(target)) { Log.Error("Region target unresolved on slide " + _builtPos); continue; }
                     RegionOptions opts = ShapeRegions.GetOptions(sh);
+                    bool kreislauf = Kreislauf.IsKreislauf(sh);
+                    if (kreislauf) target = Kreislauf.ShowUrl(target, _teil);
 
                     int x = (int)Math.Round(offX + (float)sh.Left * s);
                     int y = (int)Math.Round(offY + (float)sh.Top * s);
@@ -167,6 +183,7 @@ namespace LiveWebRegion
                     // instant PowerPoint closes the show (Esc), without waiting for poll.
                     var form = new WebOverlayForm(_env, show.Hwnd, opts);
                     form.NavRequested += SlideShow;
+                    form.Kreislauf = kreislauf;
                     form.ShowAt(rect, target);
                     _overlays.Add(form);
                     Log.Info("Overlay " + rect + " -> " + target);

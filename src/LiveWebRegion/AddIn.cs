@@ -33,7 +33,7 @@ namespace LiveWebRegion
             {
                 if (Application != IntPtr.Zero)
                     _app = Marshal.GetObjectForIUnknown(Application);
-                Log.Info("OnConnection. mode=" + ConnectMode + " host=" + SafeProbe());
+                Log.Info("OnConnection. mode=" + ConnectMode + " host=" + SafeProbe() + " " + AppInfo.Version + " " + Assembly.GetExecutingAssembly().Location);
 
                 _ui = new Control();
                 var _ = _ui.Handle; // realize handle on the UI thread
@@ -143,6 +143,12 @@ namespace LiveWebRegion
                 Invalidate();
             }
             catch (Exception ex) { Log.Error("OnRemoveFrame failed", ex); Native.Warn("Fehler: " + ex.Message); }
+        }
+
+        public void OnKreislauf(object control)
+        {
+            try { Kreislauf.CreateOrEdit(_app, _overlays?.Env); Invalidate(); }
+            catch (Exception ex) { Log.Error("OnKreislauf failed", ex); Native.Warn("Fehler: " + ex.Message); }
         }
 
         public void OnReload(object control)

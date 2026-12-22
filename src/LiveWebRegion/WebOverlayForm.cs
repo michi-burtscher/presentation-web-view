@@ -23,6 +23,13 @@ namespace LiveWebRegion
         private bool _showingError;
 
         public event Action<string> NavRequested;
+        public bool Kreislauf;
+
+        /// <summary>Kreislauf-Frage: Frage/Auflösung an die Seite melden (sie sendet „gehe“ an den Server).</summary>
+        public void Post(string teil)
+        {
+            try { _web.CoreWebView2?.PostWebMessageAsString(teil); } catch (Exception ex) { Log.Error("Post failed", ex); }
+        }
 
         private const uint VK_BACK = 0x08, VK_ESCAPE = 0x1B, VK_PRIOR = 0x21, VK_NEXT = 0x22;
         private const uint VK_LEFT = 0x25, VK_UP = 0x26, VK_RIGHT = 0x27, VK_DOWN = 0x28;

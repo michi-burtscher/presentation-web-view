@@ -19,7 +19,7 @@ namespace LiveWebRegionSetup
         private const string Clsid = "{7E9B2C14-3A6D-4F58-9C1E-2B7A5D0F8E31}";
         private const string ProgId = "LiveWebRegion.AddIn";
         private const string AppName = "Live Web Region";
-        private const string AssemblyFull = "LiveWebRegion, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null";
+        private const string AssemblyFull = "LiveWebRegion, Version=1.1.0.0, Culture=neutral, PublicKeyToken=null";
 
         private static string AppDir =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LiveWebRegion", "app");
@@ -237,7 +237,7 @@ namespace LiveWebRegionSetup
                     inproc.SetValue("Assembly", AssemblyFull);
                     inproc.SetValue("RuntimeVersion", "v4.0.30319");
                     inproc.SetValue("CodeBase", codeBase);
-                    using (var ver = inproc.CreateSubKey("1.0.0.0"))
+                    using (var ver = inproc.CreateSubKey("1.1.0.0"))
                     {
                         ver.SetValue("Class", ProgId);
                         ver.SetValue("Assembly", AssemblyFull);

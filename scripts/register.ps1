@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 
 $Clsid       = "{7E9B2C14-3A6D-4F58-9C1E-2B7A5D0F8E31}"
 $ProgId      = "LiveWebRegion.AddIn"
-$AssemblyVer = "1.0.0.0"
+$AssemblyVer = "1.1.0.0"
 $AssemblyFull = "LiveWebRegion, Version=$AssemblyVer, Culture=neutral, PublicKeyToken=null"
 $Runtime     = "v4.0.30319"
 $Mscoree     = Join-Path $env:WINDIR "System32\mscoree.dll"
