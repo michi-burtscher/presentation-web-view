@@ -35,7 +35,14 @@ namespace LiveWebRegionSetup
                 {
                     // Launched by the add-in's Update button: wait for PowerPoint to close,
                     // install, then relaunch PowerPoint.
-                    for (int i = 0; i < 90 && IsPowerPointRunning(); i++) System.Threading.Thread.Sleep(1000);
+                    // PowerPoint ignores the add-in's own Quit (called inside the ribbon click), so after a
+                    // short grace period close it like the user would: decks are saved, others still ask.
+                    var asked = new System.Collections.Generic.HashSet<IntPtr>();
+                    for (int i = 0; i < 90 && IsPowerPointRunning(); i++)
+                    {
+                        System.Threading.Thread.Sleep(1000);
+                        if (i >= 3) ClosePowerPointWindows(asked);
+                    }
                     if (IsPowerPointRunning())
                     {
                         MessageBox.Show("PowerPoint läuft noch. Bitte schließen – das Update wird anschließend installiert.",
@@ -94,6 +101,14 @@ namespace LiveWebRegionSetup
         }
 
         private static bool IsPowerPointRunning() => Process.GetProcessesByName("POWERPNT").Length > 0;
+
+        // Each window is asked once: "Cancel" in a save prompt stays "Cancel".
+        private static void ClosePowerPointWindows(System.Collections.Generic.HashSet<IntPtr> asked)
+        {
+            foreach (var p in Process.GetProcessesByName("POWERPNT"))
+                using (p)
+                    try { if (p.MainWindowHandle != IntPtr.Zero && asked.Add(p.MainWindowHandle)) p.CloseMainWindow(); } catch { }
+        }
 
         private static string ReopenListPath =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

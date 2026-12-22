@@ -139,7 +139,7 @@ namespace LiveWebRegion
         private static WebClient NewClient()
         {
             try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { }
-            var wc = new WebClient();
+            var wc = new WebClient { Encoding = System.Text.Encoding.UTF8 };
             wc.Headers.Add("User-Agent", "LiveWebRegion/" + AppInfo.Version);
             return wc;
         }
