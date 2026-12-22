@@ -43,7 +43,6 @@ namespace LiveWebRegion
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
-            TopMost = true;
             BackColor = Color.White;
 
             _web = new WebView2 { Dock = DockStyle.Fill };
@@ -63,6 +62,9 @@ namespace LiveWebRegion
 
         protected override bool ShowWithoutActivation => true;
 
+        // Nicht die Eigenschaft TopMost: WinForms aktiviert das Fenster dabei, PowerPoint hält die Präsentation an
+        // (View.State 2) und verschluckt den nächsten Tastendruck.
+        private const int WS_EX_TOPMOST = 0x00000008;
         private const int WS_EX_NOACTIVATE = 0x08000000;
         private const int WS_EX_TOOLWINDOW = 0x00000080;
 
@@ -71,7 +73,7 @@ namespace LiveWebRegion
             get
             {
                 CreateParams cp = base.CreateParams;
-                cp.ExStyle |= WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW;
+                cp.ExStyle |= WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW;
                 if (_ownerHwnd != IntPtr.Zero) cp.Parent = _ownerHwnd;
                 return cp;
             }
