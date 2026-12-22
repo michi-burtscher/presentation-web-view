@@ -1,11 +1,10 @@
 {
-  "version": "v06",
+  "version": "v07",
   "notes": [
-    "Neue Folien-Typen für ClusterHUB: Frage, Planspiel und Spiel mit Rangliste",
-    "Leertaste und Presenter schalten von der Frage zur Auflösung",
-    "Nach der Auflösung geht kein Tastendruck mehr verloren"
+    "Das Update beendet PowerPoint jetzt selbst und startet es danach mit den Dateien neu",
+    "Umlaute im Update-Hinweis stimmen ab dieser Version"
   ],
-  "exe_url": "https://github.com/michi-burtscher/presentation-web-view/releases/download/v06/LiveWebRegionSetup.exe",
-  "sha256": "a5e23da1fbd538ae9393705320210ecc211ee1dc161f58518a477aa65786885e",
+  "exe_url": "https://github.com/michi-burtscher/presentation-web-view/releases/download/v07/LiveWebRegionSetup.exe",
+  "sha256": "fd8c60fef45b3f24f47ee6b41d83eabb3655e882522fc82994486acefb1dbd25",
   "page_url": "https://github.com/michi-burtscher/presentation-web-view/releases"
 }
