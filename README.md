@@ -79,6 +79,18 @@ Voraussetzungen: **.NET SDK 8/10**, Windows, PowerPoint x64, WebView2-Runtime.
 
 Diagnose-Log: `%LOCALAPPDATA%\LiveWebRegion\addin.log`.
 
+### ClusterHUB-Folien
+
+Reiter **Live Web → ClusterHUB** zeigt Inhalte eines ClusterHUB-Servers auf der Folie (Server-Adresse im Fenster):
+
+- **Frage**: eine Frage je Folie. In der Präsentation zeigt Leertaste/Enter/Presenter erst die Auflösung,
+  der nächste Druck die nächste Folie (eine unsichtbare Animation auf der Folie macht das möglich).
+- **Planspiel**: im Fenster starten und den QR-Code mit dem Handy scannen; gesteuert wird vom Handy.
+- **Spiel mit Rangliste** (Jump & Run): startet in der Präsentation von selbst, die Rangliste aktualisiert sich.
+
+Gekoppelt wird einmal mit dem eigenen ClusterHUB-Konto (Code aus dem Fenster auf `/addin/geraete` eingeben).
+In der Präsentation steht nur, welcher Inhalt auf der Folie ist, nie ein Zugangstoken.
+
 ### Architektur (Kurzfassung)
 
 - **Managed COM-Add-in** (C# / .NET Framework `net48`, x64), kein VSTO, kein Office.js.

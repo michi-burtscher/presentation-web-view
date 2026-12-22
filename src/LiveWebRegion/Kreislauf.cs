@@ -74,13 +74,13 @@ namespace LiveWebRegion
             string nr = Param(ziel, "nr");
             int n;
             string art = Param(ziel, "art");
-            string text = art == "planspiel" ? "Kreislauf · Planspiel" : art == "spielrunde" ? "Kreislauf · Spiel mit Rangliste"
-                : int.TryParse(nr, out n) ? "Kreislauf · Frage " + (n + 1) : "Kreislauf · Fragerunde";
+            string text = art == "planspiel" ? "ClusterHUB · Planspiel" : art == "spielrunde" ? "ClusterHUB · Spiel mit Rangliste"
+                : int.TryParse(nr, out n) ? "ClusterHUB · Frage " + (n + 1) : "ClusterHUB · Fragerunde";
             try { shape.TextFrame.TextRange.Text = text; } catch { }
-            try { shape.AlternativeText = "Kreislauf-Frage: " + ziel; } catch { }
-            // Ohne Add-in führt ein Klick in der Präsentation zur Download-Seite von Kreislauf.
+            try { shape.AlternativeText = "ClusterHUB: " + ziel; } catch { }
+            // Ohne Add-in führt ein Klick in der Präsentation zur Download-Seite von ClusterHUB.
             try { shape.ActionSettings.Item(1).Hyperlink.Address = Server.TrimEnd('/') + "/addin/geraete"; } catch { }
-            try { shape.ActionSettings.Item(1).Hyperlink.ScreenTip = "PowerPoint-Add-in für Kreislauf"; } catch { }
+            try { shape.ActionSettings.Item(1).Hyperlink.ScreenTip = "PowerPoint-Add-in für ClusterHUB"; } catch { }
         }
 
         // Unsichtbare Form mit „Erscheinen bei Klick“ als ERSTER Schritt. Ganz ohne Füllung verwirft PowerPoint die
@@ -123,7 +123,7 @@ namespace LiveWebRegion
         public KreislaufDialog(CoreWebView2Environment env, string alt)
         {
             _env = env;
-            Text = "Kreislauf-Frage";
+            Text = "ClusterHUB";
             Size = new Size(760, 620);
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Segoe UI", 10f);
@@ -138,7 +138,7 @@ namespace LiveWebRegion
             _adresse.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Laden(); } };
             var oben = new Panel { Dock = DockStyle.Top, Height = 34, Padding = new Padding(6) };
             oben.Controls.Add(_adresse);
-            oben.Controls.Add(new Label { Text = "Kreislauf-Server:", AutoSize = true, Dock = DockStyle.Left, Padding = new Padding(0, 3, 6, 0) });
+            oben.Controls.Add(new Label { Text = "ClusterHUB-Server:", AutoSize = true, Dock = DockStyle.Left, Padding = new Padding(0, 3, 6, 0) });
             oben.Controls.Add(laden);
             Controls.Add(_web);
             Controls.Add(oben);
