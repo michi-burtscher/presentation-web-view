@@ -35,7 +35,7 @@
                   imageMso="ChartTypeBarInsertGallery"
                   onAction="OnKreislauf"
                   screentip="Kreislauf-Frage oder Planspiel auf dieser Folie"
-                  supertip="Zeigt eine Frage einer Kreislauf-Fragerunde auf der Folie. In der Pr&#228;sentation: Leertaste/Presenter zeigt die Aufl&#246;sung, der n&#228;chste Druck die n&#228;chste Folie. Planspiel: QR-Code im Fenster mit dem Handy scannen, gesteuert wird vom Handy. Markierten Kreislauf-Frame &#228;ndern: markieren und erneut klicken." />
+                  supertip="Zeigt eine Frage einer Kreislauf-Fragerunde auf der Folie. In der Pr&#228;sentation: Leertaste/Presenter zeigt die Aufl&#246;sung, der n&#228;chste Druck die n&#228;chste Folie. Planspiel: QR-Code im Fenster mit dem Handy scannen, gesteuert wird vom Handy. Spiel mit Rangliste (Jump &amp; Run): startet von selbst, die Rangliste aktualisiert sich. Markierten Kreislauf-Frame &#228;ndern: markieren und erneut klicken." />
         </group>
         <group id="liveWebToolsGroup" label="Werkzeuge">
           <button id="btnReload"

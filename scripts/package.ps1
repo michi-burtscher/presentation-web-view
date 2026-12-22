@@ -26,6 +26,10 @@ Copy-Item (Join-Path $bin "Microsoft.Web.WebView2.WinForms.dll") $stage
 Copy-Item (Join-Path $bin "runtimes\win-x64\native\WebView2Loader.dll") (Join-Path $stage "runtimes\win-x64\native")
 Copy-Item (Join-Path $bin "assets\*") (Join-Path $stage "assets")
 Copy-Item (Join-Path $root "samples\demo.html") (Join-Path $stage "samples")
+# Lizenzen: MIT (dieses Add-in) und Microsoft WebView2 SDK (weitergegebene DLLs) gehören zu jeder Kopie
+New-Item -ItemType Directory -Force -Path (Join-Path $stage "licenses") | Out-Null
+Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE.txt")
+Copy-Item (Join-Path $root "licenses\WebView2-SDK.txt") (Join-Path $stage "licenses")
 
 # 3) Zip the payload and build the installer EXE that embeds it
 $payload = Join-Path $root "src\Installer\payload.zip"

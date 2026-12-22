@@ -65,7 +65,7 @@ namespace LiveWebRegion
             ShapeRegions.SetRegion(shape, new LinkResult { Value = ziel, Options = new RegionOptions { Interactive = false } });
             shape.Tags.Add(Tag, "1");
             Beschriften(shape, ziel);
-            if (Param(ziel, "art") != "planspiel") EnsureStep(shape.Parent); // Planspiel: Steuerung am Handy
+            if (Param(ziel, "art") == "") EnsureStep(shape.Parent); // Spiele: Steuerung am Handy bzw. keine nötig
             Log.Info("Kreislauf-Frage -> " + ziel);
         }
 
@@ -73,7 +73,8 @@ namespace LiveWebRegion
         {
             string nr = Param(ziel, "nr");
             int n;
-            string text = Param(ziel, "art") == "planspiel" ? "Kreislauf · Planspiel"
+            string art = Param(ziel, "art");
+            string text = art == "planspiel" ? "Kreislauf · Planspiel" : art == "spielrunde" ? "Kreislauf · Spiel mit Rangliste"
                 : int.TryParse(nr, out n) ? "Kreislauf · Frage " + (n + 1) : "Kreislauf · Fragerunde";
             try { shape.TextFrame.TextRange.Text = text; } catch { }
             try { shape.AlternativeText = "Kreislauf-Frage: " + ziel; } catch { }
