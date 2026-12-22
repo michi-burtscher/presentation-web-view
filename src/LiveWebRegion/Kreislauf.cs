@@ -52,8 +52,9 @@ namespace LiveWebRegion
             string ziel;
             using (var dlg = new KreislaufDialog(env, alt))
             {
-                if (dlg.ShowDialog() != DialogResult.OK) return;
-                ziel = dlg.Ziel;
+                dlg.ShowDialog();
+                ziel = dlg.Ziel; // Planspiel: bleibt offen (QR-Code fürs Handy), gewählt ist es trotzdem
+                if (ziel == null) return;
             }
             if (neu)
             {
@@ -64,7 +65,7 @@ namespace LiveWebRegion
             ShapeRegions.SetRegion(shape, new LinkResult { Value = ziel, Options = new RegionOptions { Interactive = false } });
             shape.Tags.Add(Tag, "1");
             Beschriften(shape, ziel);
-            EnsureStep(shape.Parent);
+            if (Param(ziel, "art") != "planspiel") EnsureStep(shape.Parent); // Planspiel: Steuerung am Handy
             Log.Info("Kreislauf-Frage -> " + ziel);
         }
 
@@ -72,7 +73,8 @@ namespace LiveWebRegion
         {
             string nr = Param(ziel, "nr");
             int n;
-            string text = int.TryParse(nr, out n) ? "Kreislauf · Frage " + (n + 1) : "Kreislauf · Fragerunde";
+            string text = Param(ziel, "art") == "planspiel" ? "Kreislauf · Planspiel"
+                : int.TryParse(nr, out n) ? "Kreislauf · Frage " + (n + 1) : "Kreislauf · Fragerunde";
             try { shape.TextFrame.TextRange.Text = text; } catch { }
             try { shape.AlternativeText = "Kreislauf-Frage: " + ziel; } catch { }
             // Ohne Add-in führt ein Klick in der Präsentation zur Download-Seite von Kreislauf.
@@ -176,6 +178,7 @@ namespace LiveWebRegion
             if (string.IsNullOrEmpty(folie) || folie.Length > 300) return;
             Kreislauf.Server = b;
             Ziel = b + "/addin/folie#com&" + folie;
+            if (Kreislauf.Param(Ziel, "art") == "planspiel") return; // Seite zeigt jetzt Start und QR-Code fürs Handy
             DialogResult = DialogResult.OK;
             Close();
         }
