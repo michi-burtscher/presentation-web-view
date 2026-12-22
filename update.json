@@ -1,10 +1,11 @@
 {
-  "version": "v04",
+  "version": "v06",
   "notes": [
-    "new version v04",
-    "endless animation error"
+    "Neue Folien-Typen für ClusterHUB: Frage, Planspiel und Spiel mit Rangliste",
+    "Leertaste und Presenter schalten von der Frage zur Auflösung",
+    "Nach der Auflösung geht kein Tastendruck mehr verloren"
   ],
-  "exe_url": "https://github.com/michi-burtscher/presentation-web-view/releases/download/v04/LiveWebRegionSetup.exe",
-  "sha256": "ddbe8598727b71fe259a4ce2fc91116046145ecc7b0ddefd38f20c89ee165f06",
+  "exe_url": "https://github.com/michi-burtscher/presentation-web-view/releases/download/v06/LiveWebRegionSetup.exe",
+  "sha256": "a5e23da1fbd538ae9393705320210ecc211ee1dc161f58518a477aa65786885e",
   "page_url": "https://github.com/michi-burtscher/presentation-web-view/releases"
 }
